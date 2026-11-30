@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f1f5f9; color: #0f172a; }
+.app { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { text-align: center; }
+.card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; font-weight: 600; margin-bottom: 10px; flex: 1; }
+input, textarea, select, button { font: inherit; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
+input[type=checkbox] { width: 20px; height: 20px; padding: 0; }
+button { cursor: pointer; }
+button:hover { background: #f1f5f9; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #2563eb; outline-offset: 1px; }
+button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+button.primary:hover { background: #1d4ed8; }
+button.danger { color: #b91c1c; }
+.row { display: flex; gap: 12px; }
+.actions { gap: 8px; }
+.toolbar { display: flex; gap: 8px; margin-bottom: 10px; }
+.toolbar input { flex: 1; }
+.filters { display: flex; gap: 6px; margin-bottom: 12px; }
+.filters button { text-transform: capitalize; }
+.filters button.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+.tasks { list-style: none; margin: 0; padding: 0; }
+.task { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #e2e8f0; }
+.task .task-form { width: 100%; }
+.body { flex: 1; min-width: 0; }
+.title { font-weight: 600; overflow-wrap: anywhere; }
+.done .title { text-decoration: line-through; color: #64748b; }
+.desc { color: #475569; font-size: .9rem; overflow-wrap: anywhere; }
+.meta { display: flex; gap: 10px; align-items: center; font-size: .8rem; color: #475569; margin-top: 4px; }
+.badge { padding: 1px 8px; border-radius: 999px; text-transform: capitalize; color: #fff; }
+.badge.high { background: #dc2626; } .badge.medium { background: #d97706; } .badge.low { background: #16a34a; }
+.overdue { color: #b91c1c; font-weight: 600; }
+.buttons { display: flex; gap: 6px; }
+.empty { text-align: center; color: #64748b; padding: 24px 0; }
+footer { display: flex; justify-content: space-between; align-items: center; font-size: .9rem; color: #475569; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+@media (max-width: 520px) { .task { flex-wrap: wrap; } .row { flex-direction: column; gap: 0; } .actions { flex-direction: row; } }
