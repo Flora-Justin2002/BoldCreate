@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ColumnDirective, ColumnsDirective, GridComponent, Inject, Page, Sort, Filter, Toolbar, Search, ExcelExport, PdfExport } from '@syncfusion/ej2-react-grids';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
-import { DropDownListComponent } from '@syncfusion/ej2-react-dropdowns';
 import { DialogComponent } from '@syncfusion/ej2-react-popups';
 import { Badge, Empty, PageHeader } from '../components/Ui.jsx';
 import { useStore } from '../store.jsx';
@@ -39,16 +38,13 @@ export function Timeline({ order }) {
   );
 }
 
-const DELIVERY_FILTER_OPTIONS = ['All Orders', 'Pending', 'Processing', 'Shipped', 'Out for Delivery', 'Delivered', 'Cancelled'];
-
 export default function Orders({ mine }) {
   const { orders, customers, role, cancelOrder, updateDelivery } = useStore();
   const [sel, setSel] = useState(null);
-  const [statusFilter, setStatusFilter] = useState('All Orders');
   const grid = React.useRef(null);
   const canManage = role === 'Admin' || role === 'Store Manager';
 
-  const baseOrders = useMemo(() => {
+  const data = useMemo(() => {
     let list = orders;
     if (mine) list = list.filter((o) => o.customerId === CURRENT_CUSTOMER_ID);
     if (role === 'Delivery Executive') list = list.filter((o) => o.driver === 'Marcus Lee' && o.status !== 'Cancelled');
@@ -58,14 +54,6 @@ export default function Orders({ mine }) {
     })).sort((a, b) => b.orderDate - a.orderDate);
   }, [orders, customers, mine, role]);
 
-  const data = useMemo(() => baseOrders.filter((o) => {
-    if (statusFilter === 'All Orders') return true;
-    if (statusFilter === 'Cancelled') return o.status === 'Cancelled';
-    if (o.status === 'Cancelled') return false;
-    if (statusFilter === 'Processing') return o.status === 'Processing' || o.delivery === 'Packed';
-    return o.delivery === statusFilter;
-  }), [baseOrders, statusFilter]);
-
   const order = sel && data.find((o) => o.id === sel);
   const toolbar = ['Search', 'ExcelExport', 'PdfExport'];
   const clickToolbar = (args) => {
@@ -73,17 +61,12 @@ export default function Orders({ mine }) {
     if (args.item.id.endsWith('pdfexport')) grid.current.pdfExport({ fileName: 'synckart-orders.pdf', pageOrientation: 'Landscape' });
   };
 
-  const noMatches = baseOrders.length > 0 && data.length === 0;
-
-  if (mine && baseOrders.length === 0) return <Empty icon="🧾" title="No orders yet" />;
+  if (mine && data.length === 0) return <Empty icon="🧾" title="No orders yet" />;
 
   return (
     <>
-      <PageHeader title={mine ? 'My Orders' : role === 'Delivery Executive' ? 'My Assigned Orders' : 'Order Management'} subtitle={`${data.length} orders`}
-        actions={<DropDownListComponent dataSource={DELIVERY_FILTER_OPTIONS} value={statusFilter} width="200px" change={(e) => setStatusFilter(e.value)}
-          htmlAttributes={{ 'aria-label': 'Filter by delivery status' }} />} />
-      {noMatches && <Empty icon="🔍" title="No matching orders"><p>No orders match “{statusFilter}”. Try choosing a different delivery status.</p></Empty>}
-      <div className="panel flush" hidden={noMatches}>
+      <PageHeader title={mine ? 'My Orders' : role === 'Delivery Executive' ? 'My Assigned Orders' : 'Order Management'} subtitle={`${data.length} orders`} />
+      <div className="panel flush">
         <GridComponent ref={grid} dataSource={data} allowPaging allowSorting allowFiltering filterSettings={{ type: 'Excel' }} toolbar={toolbar} toolbarClick={clickToolbar}
           allowExcelExport allowPdfExport pageSettings={{ pageSize: 10 }} enableHover rowHeight={52}
           rowSelected={(a) => setSel(a.data.id)}>
