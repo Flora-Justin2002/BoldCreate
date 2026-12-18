@@ -2,6 +2,7 @@ import React from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import { useStore } from './store.jsx';
+import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Products from './pages/Products.jsx';
 import Categories from './pages/Categories.jsx';
@@ -21,6 +22,7 @@ export default function App() {
   const { roleInfo } = useStore();
   return (
     <Routes>
+      <Route path="/login" element={<Login />} />
       <Route element={<Layout />}>
         <Route index element={<Navigate to={roleInfo.home} replace />} />
         <Route path="/dashboard" element={<Dashboard />} />

@@ -44,7 +44,8 @@ const V = 'sk2_';
 const nowIso = () => new Date().toISOString();
 
 export function StoreProvider({ children }) {
-  const [role, setRole] = usePersisted(V + 'role', 'Admin');
+  const [storedRole, setRole] = usePersisted(V + 'role', 'Admin');
+  const role = Object.hasOwn(ROLES, storedRole) ? storedRole : 'Admin';
   const [theme, setTheme] = usePersisted(V + 'theme', 'light');
   const [products, setProducts] = usePersisted(V + 'products', SEED_PRODUCTS);
   const [categories, setCategories] = usePersisted(V + 'categories', SEED_CATEGORIES);
